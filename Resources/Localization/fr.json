@@ -35,6 +35,7 @@
   "settings_saved": "Paramètres enregistrés!",
   "current": "Actuel",
   "image": "Image",
+  "sending": "Envoi en cours...",
   "files": "fichiers",
   "about": "À propos",
   "version": "Version",
@@ -48,7 +49,7 @@
   "feature_3": "• Raccourci global (Cmd+Option+V)",
   "feature_4": "• Interface multilingue (27 langues)",
   "feature_5": "• Lancement automatique au démarrage",
-  "report_bug": "Signaler un Bug",
+  "report_bug": "Envoyez vos commentaires",
   "drag_to_reorder": "glisser pour réorganiser",
   "category_all": "Tous",
   "category_text": "Texte",
@@ -58,6 +59,8 @@
   "category_table": "Tableau",
   "category_image": "Image",
   "category_file": "Fichier",
+  "bug_report_privacy": "Vos commentaires seront envoyés de manière anonyme. Aucune information personnelle ne sera partagée.",
+  "bug_report_sent": "Commentaires envoyés avec succès ! Merci pour votre contribution."
   "category_rich_text": "Texte Enrichi",
   "show_source_app": "Afficher l'app source",
   "show_source_app_desc": "Afficher le nom de l'app d'où le contenu a été copié",
@@ -68,5 +71,13 @@
   "undo_delete": "Suppression",
   "undo_edit": "Modification",
   "show_tree": "Arborescence",
-  "hide_tree": "Masquer"
+    "hide_tree": "Masquer",
+    "save_history": "Enregistrer l'historique",
+    "export_format_text": "Texte (.txt)",
+    "export_format_csv": "CSV (.csv)",
+    "export_format_md": "Markdown (.md)",
+    "export_format_json": "JSON (.json)",
+    "export_default_filename": "ClipboardHistory.txt",
+    "save_error_saving_history": "Erreur lors de l'enregistrement de l'historique : %@"
+  }
 }

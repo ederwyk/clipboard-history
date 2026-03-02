@@ -48,7 +48,7 @@
   "feature_3": "• Phím tắt toàn cục (Cmd+Option+V)",
   "feature_4": "• Giao diện đa ngôn ngữ (27 ngôn ngữ)",
   "feature_5": "• Tự động khởi động khi hệ thống bắt đầu",
-  "report_bug": "Báo Lỗi",
+  "report_bug": "Gửi phản hồi của bạn",
   "drag_to_reorder": "kéo để sắp xếp lại",
   "category_all": "Tất cả",
   "category_text": "Văn bản",
@@ -68,5 +68,12 @@
   "undo_delete": "Xóa",
   "undo_edit": "Chỉnh sửa",
   "show_tree": "Cây",
-  "hide_tree": "Ẩn cây"
+  "hide_tree": "Ẩn cây",
+  "save_history": "Lưu lịch sử",
+  "export_format_text": "Văn bản (.txt)",
+  "export_format_csv": "CSV (.csv)",
+  "export_format_md": "Markdown (.md)",
+  "export_format_json": "JSON (.json)",
+  "export_default_filename": "ClipboardHistory.txt",
+  "save_error_saving_history": "Lỗi khi lưu lịch sử: %@"
 }

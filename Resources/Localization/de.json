@@ -35,6 +35,7 @@
   "settings_saved": "Einstellungen gespeichert!",
   "current": "Aktuell",
   "image": "Bild",
+  "sending": "Wird gesendet...",
   "files": "Dateien",
   "about": "Über",
   "version": "Version",
@@ -48,7 +49,7 @@
   "feature_3": "• Globale Tastenkombination (Cmd+Option+V)",
   "feature_4": "• Mehrsprachige Benutzeroberfläche (27 Sprachen)",
   "feature_5": "• Automatischer Start beim Systemstart",
-  "report_bug": "Fehler Melden",
+  "report_bug": "Senden Sie Ihr Feedback",
   "drag_to_reorder": "ziehen zum Neuordnen",
   "category_all": "Alle",
   "category_text": "Text",
@@ -58,6 +59,8 @@
   "category_table": "Tabelle",
   "category_image": "Bild",
   "category_file": "Datei",
+  "bug_report_privacy": "Ihr Feedback wird anonym gesendet. Es werden keine persönlichen Daten weitergegeben.",
+  "bug_report_sent": "Feedback erfolgreich gesendet! Vielen Dank für Ihren Beitrag."
   "category_rich_text": "Formatierter Text",
   "show_source_app": "Quell-App anzeigen",
   "show_source_app_desc": "Name der App anzeigen, aus der der Inhalt kopiert wurde",
@@ -68,5 +71,12 @@
   "undo_delete": "Löschung",
   "undo_edit": "Bearbeitung",
   "show_tree": "Baum",
-  "hide_tree": "Baum ausblenden"
+  "hide_tree": "Baum ausblenden",
+  "save_history": "Verlauf speichern",
+  "export_format_text": "Text (.txt)",
+  "export_format_csv": "CSV (.csv)",
+  "export_format_md": "Markdown (.md)",
+  "export_format_json": "JSON (.json)",
+  "export_default_filename": "ClipboardHistory.txt",
+  "save_error_saving_history": "Fehler beim Speichern des Verlaufs: %@"
 }

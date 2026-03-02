@@ -37,7 +37,6 @@ final class HistoryManager: HistoryManaging, ObservableObject {
         if let first = items.first, first.content == item.content && first.type == item.type {
             return
         }
-        
         items.insert(item, at: 0)
         trimIfNeeded()
         scheduleSave()

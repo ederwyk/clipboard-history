@@ -48,7 +48,7 @@
   "feature_3": "• Globális gyorsbillentyű (Cmd+Option+V)",
   "feature_4": "• Többnyelű felület (27 nyelv)",
   "feature_5": "• Automatikus indítás rendszerindításkor",
-  "report_bug": "Hiba Jelentése",
+  "report_bug": "Küldje el visszajelzését",
   "drag_to_reorder": "húzza az átrendezéshez",
   "category_all": "Összes",
   "category_text": "Szöveg",
@@ -68,5 +68,12 @@
   "undo_delete": "Törlés",
   "undo_edit": "Szerkesztés",
   "show_tree": "Fa",
-  "hide_tree": "Fa elrejtése"
+  "hide_tree": "Fa elrejtése",
+  "save_history": "Előzmények mentése",
+  "export_format_text": "Szöveg (.txt)",
+  "export_format_csv": "CSV (.csv)",
+  "export_format_md": "Markdown (.md)",
+  "export_format_json": "JSON (.json)",
+  "export_default_filename": "ClipboardHistory.txt",
+  "save_error_saving_history": "Hiba történt az előzmények mentésekor: %@"
 }

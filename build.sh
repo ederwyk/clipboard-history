@@ -59,6 +59,8 @@ swiftc \
     Managers/LocalizationManager.swift \
     Managers/UndoRedoManager.swift \
     Views/ClipboardHistoryView.swift \
+    Views/BugReportSheet.swift \
+    Views/BugReportSheetWithPrefill.swift \
     Views/SettingsView.swift \
     Views/ClipboardItemRow.swift \
     Views/RichTextView.swift \

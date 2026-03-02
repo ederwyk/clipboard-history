@@ -60,54 +60,22 @@ class CrashReporter {
         alert.messageText = LocalizationManager.shared.localizedString("critical_error")
         alert.informativeText = "\(LocalizationManager.shared.localizedString("critical_error_message"))\n\n\(message)"
         alert.alertStyle = .critical
-        
+
         alert.addButton(withTitle: LocalizationManager.shared.localizedString("report_bug"))
         alert.addButton(withTitle: LocalizationManager.shared.localizedString("close"))
-        
+
         let response = alert.runModal()
-        
+
         if response == .alertFirstButtonReturn {
-            sendBugReport(crashMessage: message, crashContext: context)
+            // Dispara notificação para abrir BugReportSheet com mensagem/contexto
+            NotificationCenter.default.post(name: Notification.Name("ShowBugReportSheetFromCrash"), object: nil, userInfo: [
+                "crashMessage": message,
+                "crashContext": context
+            ])
         }
     }
     
-    private func sendBugReport(crashMessage: String, crashContext: String) {
-        let logs = generateLogReport()
-        
-        let subject = "\(AppInfo.appName) - CRASH REPORT"
-        let body = """
-        CRITICAL ERROR REPORT
-        
-        Error: \(crashMessage)
-        Context: \(crashContext)
-        
-        ---
-        SYSTEM INFORMATION
-        ---
-        App Version: \(AppInfo.fullVersion)
-        Bundle ID: \(AppInfo.bundleIdentifier)
-        macOS Version: \(AppInfo.macOSVersion)
-        Device: \(AppInfo.deviceName)
-        Language: \(LocalizationManager.shared.currentLanguage.rawValue)
-        
-        ---
-        ERROR LOG (Last \(errorLog.count) errors)
-        ---
-        \(logs)
-        
-        ---
-        Please describe what you were doing when the crash occurred:
-        
-        
-        """
-        
-        guard let url = URLValidator.createMailtoURL(email: AppInfo.supportEmail, subject: subject, body: body) else {
-            AppLogger.error("Failed to create safe mailto URL for crash report", log: AppLogger.general)
-            return
-        }
-        
-        NSWorkspace.shared.open(url)
-    }
+    // Removido: sendBugReport(crashMessage:crashContext:) - agora o fluxo é via BugReportSheet
     
     private func generateLogReport() -> String {
         var report = ""

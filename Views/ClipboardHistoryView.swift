@@ -1,4 +1,6 @@
 import SwiftUI
+import AppKit
+import UniformTypeIdentifiers
 
 struct ClipboardHistoryView: View {
     @EnvironmentObject var clipboardManager: ClipboardManager
@@ -46,6 +48,97 @@ struct ClipboardHistoryView: View {
     var allFilteredItems: [ClipboardItem] {
         return filteredPinnedItems + filteredHistory
     }
+
+    private func saveHistoryToTxt() {
+        let panel = NSSavePanel()
+        panel.allowedContentTypes = [.plainText, .commaSeparatedText, UTType(filenameExtension: "md") ?? .plainText, .json]
+        panel.nameFieldStringValue = localization.localizedString("export_default_filename")
+
+        // Accessory view: format selector to make choosing format explicit
+        let formatsPopup = NSPopUpButton(frame: NSRect(x: 0, y: 0, width: 220, height: 26), pullsDown: false)
+        formatsPopup.addItem(withTitle: localization.localizedString("export_format_text"))
+        formatsPopup.addItem(withTitle: localization.localizedString("export_format_csv"))
+        formatsPopup.addItem(withTitle: localization.localizedString("export_format_md"))
+        formatsPopup.addItem(withTitle: localization.localizedString("export_format_json"))
+        formatsPopup.selectItem(at: 0)
+
+        // Helper to update the name field when user changes the selected format
+        class FormatHelper: NSObject {
+            weak var panel: NSSavePanel?
+            init(panel: NSSavePanel) { self.panel = panel }
+            @objc func formatChanged(_ sender: NSPopUpButton) {
+                guard let panel = panel, let title = sender.titleOfSelectedItem else { return }
+                let chosenExt: String
+                if title.contains(".csv") { chosenExt = "csv" }
+                else if title.contains(".md") { chosenExt = "md" }
+                else if title.contains(".json") { chosenExt = "json" }
+                else { chosenExt = "txt" }
+                var name = panel.nameFieldStringValue
+                if name.contains(".") {
+                    name = (name as NSString).deletingPathExtension
+                }
+                panel.nameFieldStringValue = name + "." + chosenExt
+            }
+        }
+
+        let helper = FormatHelper(panel: panel)
+        formatsPopup.target = helper
+        formatsPopup.action = #selector(FormatHelper.formatChanged(_:))
+        panel.accessoryView = formatsPopup
+        panel.title = localization.localizedString("save_history")
+        if panel.runModal() == .OK, var url = panel.url {
+            // Ensure extension matches chosen format
+            let selected = (panel.accessoryView as? NSPopUpButton)?.titleOfSelectedItem ?? "Text (.txt)"
+            let chosenExt: String
+            if selected.contains(".csv") { chosenExt = "csv" }
+            else if selected.contains(".md") { chosenExt = "md" }
+            else if selected.contains(".json") { chosenExt = "json" }
+            else { chosenExt = "txt" }
+            if url.pathExtension.lowercased() != chosenExt {
+                let base = url.deletingPathExtension()
+                url = base.appendingPathExtension(chosenExt)
+            }
+            let history = clipboardManager.history
+            let ext = url.pathExtension.lowercased()
+            let text: String
+            if ext == "csv" {
+                func csvEscape(_ s: String) -> String {
+                    let escaped = s.replacingOccurrences(of: "\"", with: "\"\"")
+                    return "\"\(escaped)\""
+                }
+                let rows = history.map { csvEscape($0.content) }
+                text = "content\n" + rows.joined(separator: "\n")
+            } else if ext == "md" {
+                // Simple markdown list with timestamps
+                let formatter = ISO8601DateFormatter()
+                let items = history.map { item -> String in
+                    let t = formatter.string(from: item.timestamp)
+                    return "- **\(t)** — \(item.content.replacingOccurrences(of: "\n", with: " "))"
+                }
+                text = "# Clipboard History\n\n" + items.joined(separator: "\n")
+            } else if ext == "json" {
+                // JSON array with metadata
+                let encoder = JSONEncoder()
+                encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
+                encoder.dateEncodingStrategy = .iso8601
+                struct Out: Codable { let id: UUID; let content: String; let timestamp: Date; let category: String; let isPinned: Bool; let sourceApp: String? }
+                let out = history.map { item in Out(id: item.id, content: item.content, timestamp: item.timestamp, category: item.category.rawValue, isPinned: item.isPinned, sourceApp: item.sourceAppDisplayName) }
+                if let data = try? encoder.encode(out), let s = String(data: data, encoding: .utf8) {
+                    text = s
+                } else {
+                    text = "[]"
+                }
+            } else {
+                text = history.map { $0.content }.joined(separator: "\n\n----------------------\n\n")
+            }
+            do {
+                try text.write(to: url, atomically: true, encoding: .utf8)
+            } catch {
+                let msg = String(format: localization.localizedString("save_error_saving_history"), "\(error)")
+                print(msg)
+            }
+        }
+    }
     
     var body: some View {
         VStack(spacing: 0) {
@@ -56,6 +149,13 @@ struct ClipboardHistoryView: View {
                 Text(localization.localizedString("clipboard_history"))
                     .font(.headline)
                 Spacer()
+                Button(action: { saveHistoryToTxt() }) {
+                    Image(systemName: "square.and.arrow.down")
+                        .foregroundColor(.blue)
+                        .font(.system(size: 14))
+                }
+                .buttonStyle(PlainButtonStyle())
+                .help(localization.localizedString("save_history"))
                 Button(action: {
                     showAboutWindow()
                 }) {
@@ -64,7 +164,6 @@ struct ClipboardHistoryView: View {
                 }
                 .buttonStyle(PlainButtonStyle())
                 .help(localization.localizedString("about"))
-                
                 Button(action: {
                     showSettingsWindow()
                 }) {
@@ -445,7 +544,12 @@ struct ClipboardHistoryView: View {
         panel.title = localization.localizedString("about")
         panel.center()
         panel.contentView = NSHostingView(
-            rootView: AboutView()
+            rootView: AboutView(onBugReport: {
+                panel.close() // Fecha About ao abrir feedback
+                DispatchQueue.main.async {
+                    NotificationCenter.default.post(name: NSNotification.Name("ShowBugReportSheetFromMain"), object: nil)
+                }
+            })
                 .environmentObject(LocalizationManager.shared)
         )
         panel.makeKeyAndOrderFront(nil)

@@ -35,6 +35,7 @@
   "settings_saved": "设置已保存！",
   "current": "当前",
   "image": "图片",
+  "sending": "正在发送...",
   "files": "文件",
   "about": "关于",
   "version": "版本",
@@ -48,7 +49,7 @@
   "feature_3": "• 全局快捷键 (Cmd+Option+V)",
   "feature_4": "• 多语言界面 (27种语言)",
   "feature_5": "• 系统启动时自动启动",
-  "report_bug": "报告错误",
+  "report_bug": "发送您的反馈",
   "drag_to_reorder": "拖动以重新排序",
   "category_all": "全部",
   "category_text": "文本",
@@ -58,6 +59,8 @@
   "category_table": "表格",
   "category_image": "图片",
   "category_file": "文件",
+  "bug_report_privacy": "您的反馈将匿名发送。不会共享任何个人信息。",
+  "bug_report_sent": "反馈已成功发送！感谢您的贡献。"
   "category_rich_text": "富文本",
   "show_source_app": "显示来源应用",
   "show_source_app_desc": "显示内容复制自哪个应用",
@@ -70,3 +73,12 @@
   "show_tree": "目录树",
   "hide_tree": "隐藏目录树"
 }
+
+  "hide_tree": "隐藏树",
+  "save_history": "保存历史",
+  "export_format_text": "文本 (.txt)",
+  "export_format_csv": "CSV (.csv)",
+  "export_format_md": "Markdown (.md)",
+  "export_format_json": "JSON (.json)",
+  "export_default_filename": "ClipboardHistory.txt",
+  "save_error_saving_history": "保存历史时出错：%@"

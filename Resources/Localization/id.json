@@ -48,7 +48,7 @@
   "feature_3": "• Hotkey global (Cmd+Option+V)",
   "feature_4": "• Antarmuka multibahasa (27 bahasa)",
   "feature_5": "• Peluncuran otomatis saat startup sistem",
-  "report_bug": "Laporkan Bug",
+  "report_bug": "Kirim masukan Anda",
   "drag_to_reorder": "seret untuk mengurutkan ulang",
   "category_all": "Semua",
   "category_text": "Teks",
@@ -68,5 +68,12 @@
   "undo_delete": "Penghapusan",
   "undo_edit": "Pengeditan",
   "show_tree": "Pohon",
-  "hide_tree": "Sembunyikan pohon"
+  "hide_tree": "Sembunyikan pohon",
+  "save_history": "Simpan riwayat",
+  "export_format_text": "Teks (.txt)",
+  "export_format_csv": "CSV (.csv)",
+  "export_format_md": "Markdown (.md)",
+  "export_format_json": "JSON (.json)",
+  "export_default_filename": "ClipboardHistory.txt",
+  "save_error_saving_history": "Kesalahan saat menyimpan riwayat: %@"
 }

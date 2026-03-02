@@ -27,14 +27,55 @@ struct ClipboardHistoryApp: App {
 }
 
 class AppDelegate: NSObject, NSApplicationDelegate {
+        @objc private func showBugReportSheetFromCrash(_ notification: Notification) {
+            guard bugReportWindow == nil else { return } // Evita múltiplas janelas
+            let crashMessage = (notification.userInfo?["crashMessage"] as? String) ?? ""
+            let crashContext = (notification.userInfo?["crashContext"] as? String) ?? ""
+            bugReportCrashMessage = crashMessage
+            bugReportCrashContext = crashContext
+
+            let contentView = BugReportSheetWithPrefill(localization: LocalizationManager.shared, prefill: "[CRITICAL ERROR]\n\(crashMessage)\nContext: \(crashContext)") {
+                self.bugReportWindow?.close()
+                self.bugReportWindow = nil
+            }
+            let hosting = NSHostingController(rootView: contentView)
+            let window = NSWindow(contentViewController: hosting)
+            window.title = LocalizationManager.shared.localizedString("report_bug")
+            window.setContentSize(NSSize(width: 420, height: 340))
+            window.styleMask = [.titled, .closable, .miniaturizable]
+            window.isReleasedWhenClosed = false
+            window.center()
+            window.makeKeyAndOrderFront(nil)
+            self.bugReportWindow = window
+        }
+    private var bugReportWindow: NSWindow?
+    @objc private func showBugReportSheetFromMain(_ notification: Notification) {
+        guard bugReportWindow == nil else { return }
+        let contentView = BugReportSheet(localization: LocalizationManager.shared)
+        let hosting = NSHostingController(rootView: contentView)
+        let window = NSWindow(contentViewController: hosting)
+        window.title = LocalizationManager.shared.localizedString("report_bug")
+        window.setContentSize(NSSize(width: 420, height: 340))
+        window.styleMask = [.titled, .closable, .miniaturizable]
+        window.isReleasedWhenClosed = false
+        window.center()
+        window.makeKeyAndOrderFront(nil)
+        bugReportWindow = window
+    }
+    private var bugReportCrashMessage: String? = nil
+    private var bugReportCrashContext: String? = nil
     private var statusItem: NSStatusItem?
     private(set) var clipboardManager: ClipboardManager!
     private(set) var hotKeyManager: HotKeyManager!
     private(set) var popover: NSPopover!
     
     func applicationDidFinishLaunching(_ notification: Notification) {
+        NotificationCenter.default.addObserver(self, selector: #selector(showBugReportSheetFromMain(_:)), name: Notification.Name("ShowBugReportSheetFromMain"), object: nil)
         // Inicializar CrashReporter
         _ = CrashReporter.shared
+
+        // Escutar notificação de erro crítico para abrir BugReportSheet
+        NotificationCenter.default.addObserver(self, selector: #selector(showBugReportSheetFromCrash(_:)), name: Notification.Name("ShowBugReportSheetFromCrash"), object: nil)
         
         // Esconder do Dock
         NSApplication.shared.setActivationPolicy(.accessory)

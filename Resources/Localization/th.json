@@ -48,7 +48,7 @@
   "feature_3": "• ปุ่มลัดสำหรับทั้งระบบ (Cmd+Option+V)",
   "feature_4": "• อินเทอร์เฟซหลายภาษา (27 ภาษา)",
   "feature_5": "• เปิดอัตโนมัติเมื่อเริ่มระบบ",
-  "report_bug": "รายงานข้อผิดพลาด",
+  "report_bug": "ส่งความคิดเห็นของคุณ",
   "drag_to_reorder": "ลากเพื่อจัดเรียงใหม่",
   "category_all": "ทั้งหมด",
   "category_text": "ข้อความ",
@@ -68,5 +68,12 @@
   "undo_delete": "การลบ",
   "undo_edit": "การแก้ไข",
   "show_tree": "ต้นไม้",
-  "hide_tree": "ซ่อนต้นไม้"
+  "hide_tree": "ซ่อนต้นไม้",
+  "save_history": "บันทึกประวัติ",
+  "export_format_text": "ข้อความ (.txt)",
+  "export_format_csv": "CSV (.csv)",
+  "export_format_md": "Markdown (.md)",
+  "export_format_json": "JSON (.json)",
+  "export_default_filename": "ClipboardHistory.txt",
+  "save_error_saving_history": "เกิดข้อผิดพลาดขณะบันทึกประวัติ: %@"
 }

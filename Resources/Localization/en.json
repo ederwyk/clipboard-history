@@ -38,6 +38,7 @@
   "settings_saved": "Settings saved!",
   "current": "Current",
   "image": "Image",
+  "sending": "Sending...",
   "files": "files",
   "about": "About",
   "version": "Version",
@@ -51,7 +52,7 @@
   "feature_3": "• Global hotkey (Cmd+Option+V)",
   "feature_4": "• Multilingual interface (27 languages)",
   "feature_5": "• Auto-launch at system startup",
-  "report_bug": "Report Bug",
+  "report_bug": "Send your feedback",
   "critical_error": "Critical Error",
   "critical_error_message": "The application encountered a critical error. Would you like to send a report to the developer?",
   "close": "Close",
@@ -73,5 +74,14 @@
   "undo_delete": "Delete",
   "undo_edit": "Edit",
   "show_tree": "Tree",
-  "hide_tree": "Hide tree"
+  "hide_tree": "Hide tree",
+  "bug_report_privacy": "Your feedback will be sent anonymously. No personal information will be shared.",
+  "bug_report_sent": "Feedback sent successfully! Thank you for contributing."
+  ,"save_history": "Save history"
+  ,"export_format_text": "Text (.txt)"
+  ,"export_format_csv": "CSV (.csv)"
+  ,"export_format_md": "Markdown (.md)"
+  ,"export_format_json": "JSON (.json)"
+  ,"export_default_filename": "ClipboardHistory.txt"
+  ,"save_error_saving_history": "Error saving history: %@"
 }

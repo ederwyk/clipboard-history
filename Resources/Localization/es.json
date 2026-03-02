@@ -35,6 +35,7 @@
   "settings_saved": "¡Configuración guardada!",
   "current": "Actual",
   "image": "Imagen",
+  "sending": "Enviando...",
   "files": "archivos",
   "about": "Acerca de",
   "version": "Versión",
@@ -48,7 +49,7 @@
   "feature_3": "• Atajo global (Cmd+Option+V)",
   "feature_4": "• Interfaz multilingüe (27 idiomas)",
   "feature_5": "• Inicio automático con el sistema",
-  "report_bug": "Reportar Error",
+  "report_bug": "Envíe sus comentarios",
   "critical_error": "Error Crítico",
   "critical_error_message": "La aplicación encontró un error crítico. ¿Desea enviar un informe al desarrollador?",
   "close": "Cerrar",
@@ -56,6 +57,8 @@
   "category_all": "Todos",
   "category_text": "Texto",
   "category_link": "Enlace",
+  "bug_report_privacy": "Sus comentarios se enviarán de forma anónima. No se compartirá información personal.",
+  "bug_report_sent": "¡Comentarios enviados con éxito! Gracias por contribuir."
   "category_email": "Email",
   "category_code": "Código",
   "category_table": "Tabla",
@@ -71,5 +74,12 @@
   "undo_delete": "Eliminación",
   "undo_edit": "Edición",
   "show_tree": "Árbol",
-  "hide_tree": "Ocultar árbol"
+  "hide_tree": "Ocultar árbol",
+  "save_history": "Guardar historial",
+  "export_format_text": "Texto (.txt)",
+  "export_format_csv": "CSV (.csv)",
+  "export_format_md": "Markdown (.md)",
+  "export_format_json": "JSON (.json)",
+  "export_default_filename": "ClipboardHistory.txt",
+  "save_error_saving_history": "Error al guardar el historial: %@"
 }

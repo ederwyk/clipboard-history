@@ -48,7 +48,7 @@
   "feature_3": "• Globale sneltoets (Cmd+Option+V)",
   "feature_4": "• Meertalige interface (27 talen)",
   "feature_5": "• Automatisch starten bij systeemopstart",
-  "report_bug": "Meld Bug",
+  "report_bug": "Stuur uw feedback",
   "drag_to_reorder": "sleep om te herschikken",
   "category_all": "Alle",
   "category_text": "Tekst",
@@ -68,5 +68,12 @@
   "undo_delete": "Verwijdering",
   "undo_edit": "Bewerking",
   "show_tree": "Boom",
-  "hide_tree": "Boom verbergen"
+  "hide_tree": "Boom verbergen",
+  "save_history": "Geschiedenis opslaan",
+  "export_format_text": "Tekst (.txt)",
+  "export_format_csv": "CSV (.csv)",
+  "export_format_md": "Markdown (.md)",
+  "export_format_json": "JSON (.json)",
+  "export_default_filename": "ClipboardHistory.txt",
+  "save_error_saving_history": "Fout bij het opslaan van de geschiedenis: %@"
 }

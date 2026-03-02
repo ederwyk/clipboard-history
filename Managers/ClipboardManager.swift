@@ -57,7 +57,12 @@ class ClipboardManager: ObservableObject {
         
         // Configurar callback do monitor
         monitor.onClipboardChange = { [weak self] item in
-            self?.historyManager.add(item)
+            guard let self = self else { return }
+            // Se o conteúdo já está fixado (pinned), não adiciona ao histórico
+            if self.pinnedItems.contains(where: { $0.content == item.content && $0.type == item.type }) {
+                return
+            }
+            self.historyManager.add(item)
         }
     }
     

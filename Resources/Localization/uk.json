@@ -48,7 +48,7 @@
   "feature_3": "• Глобальна гаряча клавіша (Cmd+Option+V)",
   "feature_4": "• Багатомовний інтерфейс (27 мов)",
   "feature_5": "• Автозапуск при старті системи",
-  "report_bug": "Повідомити про помилку",
+  "report_bug": "Надішліть свій відгук",
   "drag_to_reorder": "перетягніть для зміни порядку",
   "category_all": "Усі",
   "category_text": "Текст",
@@ -68,5 +68,13 @@
   "undo_delete": "Видалення",
   "undo_edit": "Редагування",
   "show_tree": "Дерево",
-  "hide_tree": "Сховати дерево"
+    "hide_tree": "Сховати дерево",
+    "save_history": "Зберегти історію",
+    "export_format_text": "Текст (.txt)",
+    "export_format_csv": "CSV (.csv)",
+    "export_format_md": "Markdown (.md)",
+    "export_format_json": "JSON (.json)",
+    "export_default_filename": "ClipboardHistory.txt",
+    "save_error_saving_history": "Помилка під час збереження історії: %@"
+  }
 }

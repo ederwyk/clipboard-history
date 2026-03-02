@@ -48,7 +48,7 @@
   "feature_3": "• Tastă rapidă globală (Cmd+Option+V)",
   "feature_4": "• Interfață multilingvă (27 de limbi)",
   "feature_5": "• Lansare automată la pornirea sistemului",
-  "report_bug": "Raportează Bug",
+  "report_bug": "Trimiteți feedback-ul dvs.",
   "drag_to_reorder": "trage pentru a reordona",
   "category_all": "Toate",
   "category_text": "Text",
@@ -69,4 +69,12 @@
   "undo_edit": "Editare",
   "show_tree": "Arbore",
   "hide_tree": "Ascunde arbore"
-}
+    "hide_tree": "Ascunde arbore",
+    "save_history": "Salvează istoricul",
+    "export_format_text": "Text (.txt)",
+    "export_format_csv": "CSV (.csv)",
+    "export_format_md": "Markdown (.md)",
+    "export_format_json": "JSON (.json)",
+    "export_default_filename": "ClipboardHistory.txt",
+    "save_error_saving_history": "Eroare la salvarea istoricului: %@"
+  }

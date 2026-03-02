@@ -35,6 +35,7 @@
   "settings_saved": "設定已儲存！",
   "current": "目前",
   "image": "圖片",
+  "sending": "正在傳送...",
   "files": "檔案",
   "about": "關於",
   "version": "版本",
@@ -48,7 +49,7 @@
   "feature_3": "• 全域快捷鍵 (Cmd+Option+V)",
   "feature_4": "• 多語言介面 (27種語言)",
   "feature_5": "• 系統啟動時自動啟動",
-  "report_bug": "回報錯誤",
+  "report_bug": "發送您的反饋",
   "drag_to_reorder": "拖動以重新排序",
   "category_all": "全部",
   "category_text": "文字",
@@ -68,5 +69,12 @@
   "undo_delete": "刪除",
   "undo_edit": "編輯",
   "show_tree": "目錄樹",
-  "hide_tree": "隱藏目錄樹"
+  "hide_tree": "隱藏目錄樹",
+  "save_history": "儲存歷史",
+  "export_format_text": "文字 (.txt)",
+  "export_format_csv": "CSV (.csv)",
+  "export_format_md": "Markdown (.md)",
+  "export_format_json": "JSON (.json)",
+  "export_default_filename": "ClipboardHistory.txt",
+  "save_error_saving_history": "儲存歷史時發生錯誤：%@"
 }

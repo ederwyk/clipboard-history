@@ -48,7 +48,7 @@
   "feature_3": "• 전역 단축키 (Cmd+Option+V)",
   "feature_4": "• 다국어 인터페이스 (27개 언어)",
   "feature_5": "• 시스템 시작 시 자동 실행",
-  "report_bug": "버그 신고",
+  "report_bug": "피드백 보내기",
   "drag_to_reorder": "드래그하여 순서 변경",
   "category_all": "전체",
   "category_text": "텍스트",
@@ -58,6 +58,8 @@
   "category_table": "표",
   "category_image": "이미지",
   "category_file": "파일",
+  "bug_report_privacy": "피드백은 익명으로 전송됩니다. 개인 정보는 공유되지 않습니다.",
+  "bug_report_sent": "피드백이 성공적으로 전송되었습니다! 기여해 주셔서 감사합니다."
   "category_rich_text": "서식 있는 텍스트",
   "show_source_app": "소스 앱 표시",
   "show_source_app_desc": "콘텐츠가 복사된 앱 이름 표시",
@@ -68,5 +70,12 @@
   "undo_delete": "삭제",
   "undo_edit": "편집",
   "show_tree": "트리",
-  "hide_tree": "트리 숨기기"
+  "hide_tree": "트리 숨기기",
+  "save_history": "기록 저장",
+  "export_format_text": "텍스트 (.txt)",
+  "export_format_csv": "CSV (.csv)",
+  "export_format_md": "Markdown (.md)",
+  "export_format_json": "JSON (.json)",
+  "export_default_filename": "ClipboardHistory.txt",
+  "save_error_saving_history": "기록 저장 오류: %@"
 }

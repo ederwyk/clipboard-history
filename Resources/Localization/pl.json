@@ -48,7 +48,7 @@
   "feature_3": "• Globalny skrót klawiszowy (Cmd+Option+V)",
   "feature_4": "• Wielojęzyczny interfejs (27 języków)",
   "feature_5": "• Automatyczne uruchamianie przy starcie systemu",
-  "report_bug": "Zgłoś Błąd",
+  "report_bug": "Wyślij swoją opinię",
   "drag_to_reorder": "przeciągnij, aby zmienić kolejność",
   "category_all": "Wszystkie",
   "category_text": "Tekst",
@@ -68,5 +68,12 @@
   "undo_delete": "Usunięcie",
   "undo_edit": "Edycja",
   "show_tree": "Drzewo",
-  "hide_tree": "Ukryj drzewo"
+  "hide_tree": "Ukryj drzewo",
+  "save_history": "Zapisz historię",
+  "export_format_text": "Tekst (.txt)",
+  "export_format_csv": "CSV (.csv)",
+  "export_format_md": "Markdown (.md)",
+  "export_format_json": "JSON (.json)",
+  "export_default_filename": "ClipboardHistory.txt",
+  "save_error_saving_history": "Błąd podczas zapisywania historii: %@"
 }

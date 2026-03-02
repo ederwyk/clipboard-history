@@ -48,7 +48,7 @@
   "feature_3": "• Global kortkommando (Cmd+Option+V)",
   "feature_4": "• Flerspråkigt gränssnitt (27 språk)",
   "feature_5": "• Automatisk start vid systemstart",
-  "report_bug": "Rapportera Bugg",
+  "report_bug": "Skicka din feedback",
   "drag_to_reorder": "dra för att ordna om",
   "category_all": "Alla",
   "category_text": "Text",
@@ -68,5 +68,12 @@
   "undo_delete": "Radering",
   "undo_edit": "Redigering",
   "show_tree": "Träd",
-  "hide_tree": "Dölj träd"
+  "hide_tree": "Dölj träd",
+  "save_history": "Spara historik",
+  "export_format_text": "Text (.txt)",
+  "export_format_csv": "CSV (.csv)",
+  "export_format_md": "Markdown (.md)",
+  "export_format_json": "JSON (.json)",
+  "export_default_filename": "ClipboardHistory.txt",
+  "save_error_saving_history": "Fel vid sparande av historik: %@"
 }

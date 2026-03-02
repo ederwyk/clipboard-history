@@ -35,6 +35,7 @@
   "settings_saved": "設定が保存されました！",
   "current": "現在",
   "image": "画像",
+  "sending": "送信中...",
   "files": "ファイル",
   "about": "について",
   "version": "バージョン",
@@ -48,7 +49,7 @@
   "feature_3": "• グローバルホットキー (Cmd+Option+V)",
   "feature_4": "• 多言語インターフェース (27言語)",
   "feature_5": "• システム起動時の自動起動",
-  "report_bug": "バグ報告",
+  "report_bug": "フィードバックを送信する",
   "drag_to_reorder": "ドラッグして並べ替え",
   "category_all": "すべて",
   "category_text": "テキスト",
@@ -58,6 +59,8 @@
   "category_table": "テーブル",
   "category_image": "画像",
   "category_file": "ファイル",
+  "bug_report_privacy": "フィードバックは匿名で送信されます。個人情報は共有されません。",
+  "bug_report_sent": "フィードバックが正常に送信されました。ご協力ありがとうございます。"
   "category_rich_text": "リッチテキスト",
   "show_source_app": "コピー元アプリを表示",
   "show_source_app_desc": "コンテンツのコピー元アプリ名を表示します",
@@ -68,5 +71,12 @@
   "undo_delete": "削除",
   "undo_edit": "編集",
   "show_tree": "ツリー",
-  "hide_tree": "ツリーを隠す"
+  "hide_tree": "ツリーを隠す",
+  "save_history": "履歴を保存",
+  "export_format_text": "テキスト (.txt)",
+  "export_format_csv": "CSV (.csv)",
+  "export_format_md": "Markdown (.md)",
+  "export_format_json": "JSON (.json)",
+  "export_default_filename": "ClipboardHistory.txt",
+  "save_error_saving_history": "履歴の保存中にエラーが発生しました: %@"
 }
